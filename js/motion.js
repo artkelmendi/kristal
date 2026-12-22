@@ -36,7 +36,7 @@
       on(f, c => {
         const k = 1 - ease(c / .5);
         if (slide || drift) f.style.transform = `translate3d(${slide * k}%, ${(.5 - c) * drift * (small ? .2 : 1)}px, 0)`;
-        im.style.transform = kind === 'settle' ? `scale(${1 + .45 * k})` : `translate3d(0, ${(c - .5) * 15}%, 0) scale(1.18)`;
+        im.style.transform = kind === 'settle' ? `scale(${1 + .2 * k})` : `translate3d(0, ${(c - .5) * 6}%, 0) scale(1.07)`;
         if (kind === 'lamps') im.style.filter = `brightness(${mix(.22, 1, ease((c - .18) / .3))})`;
       });
     });
