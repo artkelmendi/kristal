@@ -112,7 +112,7 @@ h1 { font-size: clamp(2.75rem, min(6.9vw, 11.5svh), 7.75rem); line-height: 1.05;
 .feast-nav button:disabled { opacity: .3; cursor: default; }
 svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .brand svg { stroke: none; }
-.feast-nav svg, .dock svg { width: 1.5rem; height: 1.5rem; }
+.feast-nav svg { width: 1.5rem; height: 1.5rem; }
 .party { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; padding: clamp(4rem, 9vw, 8rem) var(--pad) 0; align-items: end; }
 .party-long { grid-column: 1 / 8; grid-row: 1 / 3; margin-left: calc(var(--pad) * -1); }
 .party-long img { width: 100%; }
@@ -187,6 +187,17 @@ h1.in .w:last-child > span { animation: switch-on 1.5s calc(var(--d) + 1s) both;
   @keyframes sheen { 0% { transform: translateX(-120%); } 22%, 100% { transform: translateX(340%); } }
 }
 
+/* Changing language: the old words lift away, the new ones rise in */
+.lang-out .words.in .w > span { animation: word-out .3s ease-in calc(var(--i) * .02s) both; }
+.lang-in .words.in .w > span { animation: word-in .95s var(--ease) calc(var(--i) * .06s) backwards; }
+.lang-in h1.words.in .w:last-child > span { animation: word-in .95s var(--ease) calc(var(--i) * .06s) backwards, switch-on 1.5s .5s both; }
+.lang-out :is([data-i18n]:not(.words), #feast p) { animation: text-out .28s ease-in both; }
+.lang-in :is([data-i18n]:not(.words), #feast p) { animation: text-in .7s var(--ease) .12s backwards; }
+@keyframes word-out { to { transform: translateY(-125%) rotate(-4deg); } }
+@keyframes word-in { from { transform: translateY(125%) rotate(5deg); } }
+@keyframes text-out { to { opacity: 0; translate: 0 -.6rem; } }
+@keyframes text-in { from { opacity: 0; translate: 0 .9rem; } }
+
 /* 23:00 */
 .book { --focus: var(--gold); background: linear-gradient(var(--night), var(--char) 12rem); color: var(--paper); padding: clamp(6rem, 11vw, 10rem) var(--pad) clamp(4rem, 7vw, 6rem); display: grid; grid-template-columns: 7fr 5fr; gap: clamp(3rem, 6vw, 6rem); accent-color: var(--gold); color-scheme: dark; }
 .book h2 { font-size: clamp(3rem, 6.4vw, 5.75rem); }
@@ -217,19 +228,17 @@ dd a:hover, footer a:hover { color: var(--gold); }
 footer { background: var(--char); color: var(--paper); padding: 4rem var(--pad) 3rem; display: grid; justify-items: center; gap: 1.75rem; text-align: center; --focus: var(--gold); }
 footer img { width: 15rem; }
 footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; font-size: 1.0625rem; }
-.dock { display: none; }
 
 @media (max-width: 1080px) {
   .day a span { display: none; } .day { max-width: 18rem; }
 }
 @media (max-width: 760px) {
   :root { --bar-h: 3.75rem; }
-  body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); background: var(--char); }
   .bar { gap: .5rem; justify-content: space-between; }
   .bar::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--sun, #FFC94F); transform: scaleX(var(--p, 0)); transform-origin: 0 0; }
   .brand svg { width: 7.25rem; } .day, .bar-cta { display: none; }
   .lang button { min-width: 2.75rem; }
-  .hero-copy { left: var(--pad); height: calc(100svh - 4.5rem); padding-bottom: 1.75rem; }
+  .hero-copy { left: var(--pad); padding-bottom: calc(1.75rem + env(safe-area-inset-bottom)); }
   h1 { font-size: clamp(2.375rem, min(14.4vw, 7.2svh), 5rem); }
   .hero-copy p { font-size: 1.1875rem; } .hero-copy .btn { padding-inline: 1.05rem; } .hero-copy .actions { gap: .5rem; }
   .hero-shade { background:
@@ -251,8 +260,6 @@ footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 
   .book { grid-template-columns: minmax(0, 1fr); }
   .seg label { padding: .5rem 1rem; }
   form .btn { width: 100%; }
-  .dock { display: grid; grid-template-columns: 1fr 1.6fr; gap: .5rem; position: fixed; z-index: 40; inset: auto 0 0; padding: .6rem var(--pad) calc(.6rem + env(safe-area-inset-bottom)); background: var(--char); color: var(--paper); --focus: var(--gold); }
-  .dock a:first-child { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.25rem; font-weight: 650; text-decoration: none; border: 1.5px solid #8d877b; border-radius: 6px; }
 }
 @media (max-width: 420px) {
   .fields { grid-template-columns: minmax(0, 1fr); }

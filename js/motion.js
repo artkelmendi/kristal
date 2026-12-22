@@ -95,7 +95,7 @@
     const end = goal + vh >= document.documentElement.scrollHeight - 4;
     for (let n = waiting.length; n--;) {
       const { el, cls, y } = waiting[n];
-      if (!end && y > goal + vh * .9) continue;
+      if (!end && y > Math.max(goal + vh * .9, vh)) continue; // the first screen always shows in full
       waiting.splice(n, 1); el.classList.add('in');
       if (cls === 'rise') setTimeout(() => el.classList.remove('rise', 'pre', 'in'), 2600); // hand transitions back to the element
     }

@@ -46,7 +46,16 @@
     tick(); if (save) store.set('kristal-lang', l);
     document.dispatchEvent(new Event('langchange'));
   };
-  $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+  let swap;
+  $$('.lang button').forEach(b => b.addEventListener('click', () => {
+    const l = b.dataset.lang, root = document.documentElement.classList;
+    clearTimeout(swap);
+    if (still) return setLang(l, true);
+    $$('.lang button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (l === lang) return root.remove('lang-out');
+    root.remove('lang-in'); root.add('lang-out');
+    swap = setTimeout(() => { setLang(l, true); root.replace('lang-out', 'lang-in'); }, 400);
+  }));
 
   /* The sun travels along the day as you scroll, and the bar takes the colour of the hour */
   const bar = $('.bar'), sun = $('.day-sun'), links = $$('.day a'), stops = links.map(a => $(a.hash)), toned = $$('main [data-tone]');
